@@ -60,7 +60,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);min-height:42px;padding:8px 15px}
 .btn.ghost:hover{border-color:var(--brand)}
 .ticker{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:8px}
-.tick{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);width:100%}
+.tick{display:block;text-decoration:none;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);width:100%}
 .tick:hover{border-color:var(--brand)}
 .tick .nm{font-weight:700;font-size:.92rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
 .tick .pr{font-family:"IBM Plex Mono",monospace;font-size:1.42rem;font-weight:700;margin:4px 0 2px;word-break:break-word}
@@ -340,6 +340,7 @@ footer h2{font-size:1rem;font-weight:800;margin:0 0 10px}
   </div>
 </main>
 
+<!-- bambu:seo-tool -->
 <footer>
   <div class="wrap">
     <h2 data-i18n="famTitle">🌿 Família Bambu — ferramentas gratuitas</h2>
@@ -563,16 +564,15 @@ function renderTicker(){
   var codes = ["USD","EUR","BTC","SOL"];
   $("ticker").innerHTML = codes.map(function(c){
     var r = rates&&rates[c];
-    return '<button type="button" class="tick" data-code="'+c+'"><span class="nm"><span>'+NAMES[lang][c]+" ("+c+")</span>"+
+    return '<a class="tick" data-code="'+c+'" href="/moeda/'+BAMBU_TOOL_SLUGS[c.toLowerCase()]+'/"><span class="nm"><span>'+NAMES[lang][c]+" ("+c+")</span>"+
       (r?pctSpan(r.pct):"")+'</span><span class="pr">'+(r?money("BRL",r.bid):"—")+
-      '</span><span class="sub">'+(r?t("today")+" · "+money("BRL",r.low)+" – "+money("BRL",r.high):(fetchFailed?"—":t("loading")))+"</span></button>";
+      '</span><span class="sub">'+(r?t("today")+" · "+money("BRL",r.low)+" – "+money("BRL",r.high):(fetchFailed?"—":t("loading")))+"</span></a>";
   }).join("");
   document.querySelectorAll(".tick").forEach(function(b){
-    b.addEventListener("click", function(){
-      $("fromSel").value = b.getAttribute("data-code"); $("toSel").value = "BRL";
-      $("chartSel").value = b.getAttribute("data-code");
-      renderAll(); drawChart();
-      $("conversor").scrollIntoView({behavior:"smooth",block:"start"});
+    b.addEventListener("click", function(ev){
+      ev.preventDefault();
+      var id = b.getAttribute("data-code").toLowerCase();
+      bambuOpenTool(id); bambuPushTool(id);
     });
   });
 }
@@ -723,6 +723,42 @@ function drawChart(){
   }).catch(function(){ render(null); });
 }
 
+/* ---------- páginas por ferramenta (Portal Bambu) ---------- */
+var BAMBU_TOOL_SLUGS={"converter":"conversor-de-moedas","usd":"cotacao-do-dolar","eur":"cotacao-do-euro","btc":"preco-do-bitcoin","sol":"preco-da-solana","history":"historico-de-cotacao","card":"compra-internacional-cartao","target":"meta-de-preco"};
+var BAMBU_SLUG_TOOLS={}; Object.keys(BAMBU_TOOL_SLUGS).forEach(function(k){BAMBU_SLUG_TOOLS[BAMBU_TOOL_SLUGS[k]]=k;});
+var BAMBU_DEFAULT_TITLE=document.title;
+function bambuToolFromUrl(){
+  if(window.__BAMBU_INITIAL_TOOL__&&BAMBU_TOOL_SLUGS[window.__BAMBU_INITIAL_TOOL__])return window.__BAMBU_INITIAL_TOOL__;
+  var m=location.pathname.match(/\/moeda\/([^\/]+)\/?$/);
+  return m&&BAMBU_SLUG_TOOLS[m[1]]?BAMBU_SLUG_TOOLS[m[1]]:null;
+}
+function bambuToolTitle(id){
+  if(BAMBU_TOOL_TITLES[id])document.title=BAMBU_TOOL_TITLES[id]+" online grátis | BambuMoeda";
+}
+function bambuPushTool(id){
+  var slug=BAMBU_TOOL_SLUGS[id]; if(!slug)return;
+  if(location.pathname!==("/moeda/"+slug+"/"))history.pushState({bambuTool:id},"","/moeda/"+slug+"/"+location.search);
+  bambuToolTitle(id);
+}
+function bambuPushHome(){
+  if(/^\/moeda\/[^\/]+\/?$/.test(location.pathname))history.pushState({bambuTool:null},"","/moeda/"+location.search);
+  document.title=BAMBU_DEFAULT_TITLE;
+}
+var BAMBU_TOOL_TITLES={"converter":"Conversor de moedas","usd":"Cotação do dólar","eur":"Cotação do euro","btc":"Preço do bitcoin","sol":"Preço da solana","history":"Histórico de cotação","card":"Compra internacional no cartão","target":"Meta de preço"};
+var BAMBU_TOOL_SECTIONS={"converter":"conversor","usd":"conversor","eur":"conversor","btc":"conversor","sol":"conversor","history":"grafico","card":"cartao","target":"meta"};
+var BAMBU_TOOL_CODES={"usd":"USD","eur":"EUR","btc":"BTC","sol":"SOL"};
+function bambuOpenTool(id,instant){
+  var section=BAMBU_TOOL_SECTIONS[id]; if(!section)return;
+  var code=BAMBU_TOOL_CODES[id];
+  if(code){ $("fromSel").value=code; $("toSel").value="BRL"; $("chartSel").value=code; renderAll(); drawChart(); }
+  var el=$(section);
+  if(el)el.scrollIntoView({behavior:instant?"auto":"smooth",block:"start"});
+}
+window.addEventListener("popstate",function(e){
+  var id=(e.state&&e.state.bambuTool)||bambuToolFromUrl();
+  if(id){ bambuOpenTool(id); bambuToolTitle(id); } else { window.scrollTo(0,0); document.title=BAMBU_DEFAULT_TITLE; }
+});
+
 /* init */
 lang = detectLang();
 try{
@@ -763,6 +799,7 @@ document.querySelectorAll("#periodChips button").forEach(function(b){
 });
 $("refreshBtn").addEventListener("click", function(){ chartCache = {}; fetchRates(); drawChart(); });
 applyLang();
+(function(){var initial=bambuToolFromUrl();if(initial){bambuOpenTool(initial,true);bambuToolTitle(initial);}})();
 if(rates) renderStatus(true);
 fetchRates();
 setInterval(fetchRates, 60000);
