@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BambuMoeda — Conversor de moedas e cripto ao vivo: dólar, euro, bitcoin e solana</title>
+<meta name="description" content="BambuMoeda: cotação ao vivo do dólar, euro, libra, peso, bitcoin, solana e ethereum, conversor de moedas, gráfico de 7 a 90 dias, calculadora de cartão com IOF e preço-alvo. Grátis, sem login.">
+<meta name="google-adsense-account" content="ca-pub-5726177251340565">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23065f2e'/%3E%3Crect x='11' y='9' width='9' height='46' rx='4.5' fill='%23a7e8c3'/%3E%3Crect x='11' y='23' width='9' height='3' fill='%23065f2e'/%3E%3Crect x='11' y='38' width='9' height='3' fill='%23065f2e'/%3E%3Ccircle cx='41' cy='32' r='15' fill='%23f5b301'/%3E%3Ccircle cx='41' cy='32' r='11.5' fill='none' stroke='%23b97e04' stroke-width='2'/%3E%3Ctext x='41' y='38.5' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='%237a5200' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f8f2; --surface:#ffffff; --surface2:#e9f3e8; --ink:#12241a; --muted:#4f6657;
+  --line:#d7e5d8; --brand:#0b6e3f; --brand2:#0e8a4f; --brand-ink:#ffffff;
+  --gold:#b97e04; --gold-soft:#fdf3d7; --good:#0b7a43; --bad:#b3382e;
+  --shadow:0 10px 30px rgba(10,60,35,.10); --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0b1710; --surface:#122219; --surface2:#18301f; --ink:#e9f5ec; --muted:#a7c2b0;
+    --line:#23402e; --brand:#2fbf63; --brand2:#25a35e; --brand-ink:#07130c;
+    --gold:#ffd166; --gold-soft:#2c2712; --good:#3ddc84; --bad:#ff8a7a; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,summary{min-height:2.25rem}
+input{min-height:2.75rem}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px;width:100%}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.logo svg{width:42px;height:42px;flex:none;border-radius:11px;box-shadow:var(--shadow)}
+.logo b{font-size:1.28rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.logo b span{color:var(--gold)}
+.logo small{display:block;font-size:.66rem;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.fam{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:.85rem;color:var(--brand);
+  background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:38px}
+.fam:hover{border-color:var(--brand)}
+.lang{margin-left:auto;display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.82rem;padding:6px 13px;border-radius:999px;cursor:pointer;min-height:36px;min-width:48px}
+.lang button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.hero{padding:34px 0 6px}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 10px;font-weight:800;max-width:22ch}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{margin:0;color:var(--muted);font-size:1.05rem;max-width:64ch}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 14px;font-size:.92rem;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--good);flex:none}
+.dot.off{background:var(--bad)}
+.btn{border:0;border-radius:12px;font:inherit;font-weight:750;cursor:pointer;padding:10px 18px;min-height:46px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);min-height:42px;padding:8px 15px}
+.btn.ghost:hover{border-color:var(--brand)}
+.ticker{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:8px}
+.tick{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);width:100%}
+.tick:hover{border-color:var(--brand)}
+.tick .nm{font-weight:700;font-size:.92rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.tick .pr{font-family:"IBM Plex Mono",monospace;font-size:1.42rem;font-weight:700;margin:4px 0 2px;word-break:break-word}
+.tick .sub{font-size:.85rem;color:var(--muted)}
+.pct{font-weight:800;font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+.pct.up{color:var(--good)} .pct.down{color:var(--bad)}
+section{padding:26px 0 4px}
+.sec-head{margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.sec-head p{color:var(--muted);margin:0;max-width:66ch}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.conv{display:grid;grid-template-columns:1.2fr 1fr auto 1fr;gap:12px;align-items:end}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field .hint{font-weight:500;color:var(--muted);font-size:.8rem}
+.field input,.field select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;outline:none;min-width:0}
+.field input:focus,.field select:focus{border-color:var(--brand2)}
+.swap{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface2);color:var(--brand);cursor:pointer;display:grid;place-items:center;font-size:1.25rem}
+.swap:hover{border-color:var(--brand)}
+.big-result{margin-top:18px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:var(--radius);padding:20px}
+@media (prefers-color-scheme:dark){.big-result{color:#07130c}}
+.big-result .lbl{font-size:.85rem;font-weight:700;opacity:.88;text-transform:uppercase;letter-spacing:.05em}
+.big-result .val{font-family:"IBM Plex Mono",monospace;font-size:clamp(1.6rem,4.6vw,2.4rem);font-weight:700;line-height:1.15;word-break:break-word}
+.big-result .sub{font-size:.94rem;opacity:.92;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chips button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;padding:8px 15px;border-radius:999px;cursor:pointer;min-height:40px}
+.chips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.v,th.v{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:var(--gold-soft);font-weight:700}
+.coin{display:flex;align-items:center;gap:10px;font-weight:700}
+.coin .sym{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.95rem;color:#fff}
+.coin small{display:block;color:var(--muted);font-weight:600}
+.chartbox{margin-top:14px}
+.chartbox svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .k{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.stat .n{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.05rem;word-break:break-word}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{color:var(--muted);font-size:.88rem;margin:12px 0 0}
+.err{display:none;background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1.5px solid var(--bad);border-radius:var(--radius);padding:16px 18px;margin:14px 0;font-weight:600}
+.err.show{display:block}
+.ad-slot{margin:30px auto 6px;max-width:970px;text-align:center}
+.ad-slot .adlbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.75;display:block;margin-bottom:4px}
+.ad-slot ins{display:block;width:100%}
+.faq details{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:15px 18px;min-height:52px;display:flex;align-items:center;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--brand);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 18px 16px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 40px}
+footer h2{font-size:1rem;font-weight:800;margin:0 0 10px}
+.famgrid{display:flex;flex-wrap:wrap;gap:8px}
+.famgrid a{text-decoration:none;font-weight:650;font-size:.92rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:40px;display:inline-flex;align-items:center}
+.famgrid a:hover{color:var(--brand);border-color:var(--brand)}
+.famgrid a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.copy{color:var(--muted);font-size:.88rem;margin:16px 0 0}
+@media (max-width:760px){
+  .conv{grid-template-columns:1fr 1fr}
+  .conv .amt{grid-column:1/-1}
+  .swap{justify-self:center;transform:rotate(90deg)}
+  .cols{grid-template-columns:1fr}
+  .formgrid{grid-template-columns:1fr}
+  .logo b{font-size:1.12rem}
+  .fam{order:3}
+  td.v,th.v{white-space:normal;word-break:break-word}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="./" aria-label="BambuMoeda">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#065f2e"/><rect x="11" y="9" width="9" height="46" rx="4.5" fill="#a7e8c3"/><rect x="11" y="23" width="9" height="3" fill="#065f2e"/><rect x="11" y="38" width="9" height="3" fill="#065f2e"/><circle cx="41" cy="32" r="15" fill="#f5b301"/><circle cx="41" cy="32" r="11.5" fill="none" stroke="#b97e04" stroke-width="2"/><text x="41" y="38.5" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#7a5200" text-anchor="middle">$</text></svg>
+      <span><b>Bambu<span>Moeda</span></b><small data-i18n="tagline">moedas e cripto ao vivo</small></span>
+    </a>
+    <a class="fam" href="https://mariobignami.github.io/" data-i18n="famSeal">🌿 Família Bambu</a>
+    <div class="lang" role="group" aria-label="Idioma / Language / Idioma">
+      <button type="button" data-lang="pt">PT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1 data-i18n-html="heroTitle">Dólar, euro, bitcoin e solana <em>ao vivo</em>, sem enrolação</h1>
+    <p data-i18n="heroLead">Cotação comercial atualizada a cada minuto, conversor nos dois sentidos, gráfico de histórico, custo real do cartão internacional com IOF e calculadora de preço-alvo. Grátis e sem login.</p>
+    <div class="status">
+      <span class="dot" id="dot" aria-hidden="true"></span>
+      <span id="statusTxt" data-i18n="loading">Buscando cotações…</span>
+      <button class="btn ghost" id="refreshBtn" type="button" data-i18n="refresh">↻ Atualizar agora</button>
+    </div>
+    <div class="err" id="errBox" role="alert"></div>
+    <div class="ticker" id="ticker"></div>
+  </div>
+
+  <section id="conversor" aria-labelledby="convTitle">
+    <div class="sec-head"><h2 id="convTitle" data-i18n="convTitle">Conversor de moedas e cripto</h2>
+    <p data-i18n="convSub">Escolha o valor e as moedas. O resultado usa a cotação comercial mais recente.</p></div>
+    <div class="panel">
+      <div class="conv">
+        <div class="field amt"><label for="amount" data-i18n="amount">Valor</label>
+          <input id="amount" type="text" inputmode="decimal" value="100" autocomplete="off"></div>
+        <div class="field"><label for="fromSel" data-i18n="from">De</label><select id="fromSel"></select></div>
+        <button class="swap" id="swapBtn" type="button" aria-label="Inverter moedas">⇄</button>
+        <div class="field"><label for="toSel" data-i18n="to">Para</label><select id="toSel"></select></div>
+      </div>
+      <div class="chips" id="quickAmts"></div>
+      <div class="big-result" aria-live="polite">
+        <div class="lbl" id="resLbl">—</div>
+        <div class="val" id="resVal">—</div>
+        <div class="sub" id="resSub">—</div>
+      </div>
+      <h3 style="margin:22px 0 4px" data-i18n="quickTable">Tabela rápida de conversão</h3>
+      <table aria-label="Tabela rápida"><thead><tr><th id="qtFrom">—</th><th class="v" id="qtTo">—</th></tr></thead>
+      <tbody id="quickBody"></tbody></table>
+    </div>
+  </section>
+
+  <section id="cripto" aria-labelledby="cryptoTitle">
+    <div class="sec-head"><h2 id="cryptoTitle" data-i18n="cryptoTitle">Criptomoedas ao vivo</h2>
+    <p data-i18n="cryptoSub">Preço em reais e em dólar, com variação das últimas 24 horas.</p></div>
+    <div class="panel" style="padding:8px 20px">
+      <table><thead><tr>
+        <th data-i18n="colCoin">Moeda</th><th class="v" data-i18n="colBrl">Em reais</th>
+        <th class="v" data-i18n="colUsd">Em dólar</th><th class="v" data-i18n="col24h">24h</th>
+      </tr></thead><tbody id="cryptoBody"></tbody></table>
+    </div>
+  </section>
+
+  <section id="grafico" aria-labelledby="chartTitle">
+    <div class="sec-head"><h2 id="chartTitle" data-i18n="chartTitle">Gráfico de histórico</h2>
+    <p data-i18n="chartSub">Fechamento diário em reais nos últimos 7, 30 ou 90 dias.</p></div>
+    <div class="panel">
+      <div class="formgrid">
+        <div class="field"><label for="chartSel" data-i18n="chartAsset">Moeda</label><select id="chartSel"></select></div>
+        <div class="field"><label data-i18n="chartPeriod">Período</label>
+          <div class="chips" id="periodChips" style="margin:0">
+            <button type="button" data-days="7">7d</button>
+            <button type="button" data-days="30" aria-pressed="true">30d</button>
+            <button type="button" data-days="90">90d</button>
+          </div></div>
+      </div>
+      <div class="chartbox" id="chartBox"><p class="note" data-i18n="loading">Buscando cotações…</p></div>
+      <div class="stats" id="chartStats"></div>
+      <details style="margin-top:16px"><summary style="font-weight:700;cursor:pointer;padding:10px 2px" data-i18n="closesTable">Ver tabela de fechamentos</summary>
+        <table><thead><tr><th data-i18n="colDate">Data</th><th class="v" data-i18n="colClose">Fechamento (R$)</th></tr></thead>
+        <tbody id="closesBody"></tbody></table></details>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section id="cartao" aria-labelledby="cardTitle" style="padding-top:26px">
+      <div class="sec-head"><h2 id="cardTitle" data-i18n="cardTitle">Quanto custa no cartão?</h2>
+      <p data-i18n="cardSub">Compra internacional ou viagem: cotação comercial + spread do banco + IOF.</p></div>
+      <div class="panel">
+        <div class="formgrid">
+          <div class="field"><label for="cardAmt" data-i18n="cardAmt">Valor da compra</label>
+            <input id="cardAmt" type="text" inputmode="decimal" value="100" autocomplete="off"></div>
+          <div class="field"><label for="cardSel" data-i18n="cardCur">Moeda da compra</label><select id="cardSel"></select></div>
+          <div class="field"><label for="spread"><span data-i18n="spread">Spread do banco (%)</span></label>
+            <input id="spread" type="text" inputmode="decimal" value="4" autocomplete="off"></div>
+          <div class="field"><label for="iof"><span data-i18n="iof">IOF (%)</span></label>
+            <input id="iof" type="text" inputmode="decimal" value="3,5" autocomplete="off"></div>
+        </div>
+        <table style="margin-top:8px"><tbody id="cardBody"></tbody></table>
+        <p class="note" data-i18n="cardNote">O IOF do cartão internacional vem preenchido com 3,5%, mas bancos e regras mudam: ajuste os dois campos para o seu caso e confirme na fatura. Dinheiro em espécie costuma ter spread maior e IOF diferente.</p>
+      </div>
+    </section>
+
+    <section id="meta" aria-labelledby="targetTitle" style="padding-top:26px">
+      <div class="sec-head"><h2 id="targetTitle" data-i18n="targetTitle">Meta de preço</h2>
+      <p data-i18n="targetSub">Quanto falta subir ou cair para bater o seu preço-alvo?</p></div>
+      <div class="panel">
+        <div class="formgrid">
+          <div class="field"><label for="targetSel" data-i18n="chartAsset">Moeda</label><select id="targetSel"></select></div>
+          <div class="field"><label for="targetPrice" data-i18n="targetPrice">Preço-alvo (R$)</label>
+            <input id="targetPrice" type="text" inputmode="decimal" value="" autocomplete="off" placeholder="Ex.: 6,00"></div>
+          <div class="field"><label for="heldAmt"><span data-i18n="held">Quanto você tem</span> <span class="hint" data-i18n="optional">(opcional)</span></label>
+            <input id="heldAmt" type="text" inputmode="decimal" value="" autocomplete="off" placeholder="0"></div>
+        </div>
+        <table style="margin-top:8px"><tbody id="targetBody"></tbody></table>
+        <p class="note" data-i18n="targetNote">É só matemática sobre a cotação atual: não é previsão nem recomendação de compra ou venda.</p>
+      </div>
+    </section>
+  </div>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="sec-head"><h2 id="faqTitle" data-i18n="faqTitle">Perguntas frequentes</h2></div>
+    <div class="faq" id="faqList"></div>
+    <p class="note" id="sourceNote"></p>
+  </section>
+
+  <div class="ad-slot" id="adSlot" style="max-height:0;overflow:hidden;margin-top:0;margin-bottom:0"><span class="adlbl" data-i18n="adLabel">Publicidade</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2 data-i18n="famTitle">🌿 Família Bambu — ferramentas gratuitas</h2>
+    <nav class="famgrid" id="famGrid" aria-label="Família Bambu"></nav>
+    <p class="copy" data-i18n="copy">© 2026 BambuMoeda, parte da família Bambu. Cotações de referência, não recomendação de investimento.</p>
+  </div>
+</footer>
+<script>
+"use strict";
+var API = "https://economia.awesomeapi.com.br/json";
+var FIAT = ["BRL","USD","EUR","GBP","ARS","JPY","CHF","CAD","AUD","CNY"];
+var CRYPTO = ["BTC","ETH","SOL","XRP","DOGE","LTC"];
+var SYM = {BRL:"R$",USD:"US$",EUR:"€",GBP:"£",ARS:"$",JPY:"¥",CHF:"CHF",CAD:"C$",AUD:"A$",CNY:"¥",
+  BTC:"₿",ETH:"Ξ",SOL:"◎",XRP:"✕",DOGE:"Ð",LTC:"Ł"};
+var COIN_COLOR = {BTC:"#f7931a",ETH:"#627eea",SOL:"#9945ff",XRP:"#23292f",DOGE:"#c2a633",LTC:"#345d9d"};
+var NAMES = {
+  pt:{BRL:"Real brasileiro",USD:"Dólar americano",EUR:"Euro",GBP:"Libra esterlina",ARS:"Peso argentino",JPY:"Iene japonês",CHF:"Franco suíço",CAD:"Dólar canadense",AUD:"Dólar australiano",CNY:"Yuan chinês",BTC:"Bitcoin",ETH:"Ethereum",SOL:"Solana",XRP:"XRP",DOGE:"Dogecoin",LTC:"Litecoin"},
+  en:{BRL:"Brazilian real",USD:"US dollar",EUR:"Euro",GBP:"British pound",ARS:"Argentine peso",JPY:"Japanese yen",CHF:"Swiss franc",CAD:"Canadian dollar",AUD:"Australian dollar",CNY:"Chinese yuan",BTC:"Bitcoin",ETH:"Ethereum",SOL:"Solana",XRP:"XRP",DOGE:"Dogecoin",LTC:"Litecoin"},
+  es:{BRL:"Real brasileño",USD:"Dólar estadounidense",EUR:"Euro",GBP:"Libra esterlina",ARS:"Peso argentino",JPY:"Yen japonés",CHF:"Franco suizo",CAD:"Dólar canadiense",AUD:"Dólar australiano",CNY:"Yuan chino",BTC:"Bitcoin",ETH:"Ethereum",SOL:"Solana",XRP:"XRP",DOGE:"Dogecoin",LTC:"Litecoin"}
+};
+var T = {
+pt:{tagline:"moedas e cripto ao vivo",famSeal:"🌿 Família Bambu",
+ heroTitle:"Dólar, euro, bitcoin e solana <em>ao vivo</em>, sem enrolação",
+ heroLead:"Cotação comercial atualizada a cada minuto, conversor nos dois sentidos, gráfico de histórico, custo real do cartão internacional com IOF e calculadora de preço-alvo. Grátis e sem login.",
+ loading:"Buscando cotações…",refresh:"↻ Atualizar agora",updated:"Atualizado às {t} · atualiza sozinho a cada minuto",
+ stale:"Mostrando a última cotação salva, de {t}. A fonte não respondeu agora.",
+ errFetch:"Não consegui buscar as cotações agora. Verifique sua conexão e toque em “Atualizar agora”. Nenhum valor é inventado: sem fonte, sem número.",
+ today:"hoje",convTitle:"Conversor de moedas e cripto",
+ convSub:"Escolha o valor e as moedas. O resultado usa a cotação comercial mais recente.",
+ amount:"Valor",from:"De",to:"Para",quickTable:"Tabela rápida de conversão",
+ rateLine:"1 {a} = {b}",dayVar:"Variação do dia de {c}: {p}",
+ cryptoTitle:"Criptomoedas ao vivo",cryptoSub:"Preço em reais e em dólar, com variação das últimas 24 horas.",
+ colCoin:"Moeda",colBrl:"Em reais",colUsd:"Em dólar",col24h:"24h",
+ chartTitle:"Gráfico de histórico",chartSub:"Fechamento diário em reais nos últimos 7, 30 ou 90 dias.",
+ chartAsset:"Moeda",chartPeriod:"Período",closesTable:"Ver tabela de fechamentos",
+ colDate:"Data",colClose:"Fechamento (R$)",chartErr:"Não consegui carregar o histórico dessa moeda agora. Tente de novo em instantes.",
+ stFirst:"Início do período",stLast:"Mais recente",stMin:"Mínima",stMax:"Máxima",stVar:"Variação no período",
+ cardTitle:"Quanto custa no cartão?",cardSub:"Compra internacional ou viagem: cotação comercial + spread do banco + IOF.",
+ cardAmt:"Valor da compra",cardCur:"Moeda da compra",spread:"Spread do banco (%)",iof:"IOF (%)",
+ cardBase:"Na cotação comercial",cardSpread:"Com o spread do banco",cardIof:"IOF",cardTotal:"Total estimado na fatura",
+ cardEff:"Cotação efetiva (com tudo)",cardNote:"O IOF do cartão internacional vem preenchido com 3,5%, mas bancos e regras mudam: ajuste os dois campos para o seu caso e confirme na fatura. Dinheiro em espécie costuma ter spread maior e IOF diferente.",
+ targetTitle:"Meta de preço",targetSub:"Quanto falta subir ou cair para bater o seu preço-alvo?",
+ targetPrice:"Preço-alvo (R$)",held:"Quanto você tem",optional:"(opcional)",
+ tNow:"Preço atual",tTarget:"Preço-alvo",tNeed:"Falta para a meta",
+ tUp:"precisa subir {p}",tDown:"precisa cair {p}",tHit:"já está no alvo",
+ tHeldNow:"Seu valor hoje",tHeldTarget:"Seu valor na meta",tType:"Digite um preço-alvo para ver a conta.",
+ targetNote:"É só matemática sobre a cotação atual: não é previsão nem recomendação de compra ou venda.",
+ faqTitle:"Perguntas frequentes",adLabel:"Publicidade",
+ famTitle:"🌿 Família Bambu — ferramentas gratuitas",
+ copy:"© 2026 BambuMoeda, parte da família Bambu. Cotações de referência, não recomendação de investimento.",
+ source:"Fonte das cotações: AwesomeAPI (economia.awesomeapi.com.br), cotação comercial. Horário exibido é o da última atualização recebida. Valores são referência para conversão: bancos, casas de câmbio e corretoras praticam preços próprios, com spread e taxas.",
+ faq:[["A cotação é a mesma do banco ou da casa de câmbio?","Não. Aqui é a cotação comercial, a referência do mercado entre bancos. No cartão, no câmbio em espécie e nas corretoras você paga spread e taxas por cima, por isso a calculadora do cartão soma spread e IOF sobre a comercial."],
+ ["De quanto em quanto tempo atualiza?","A página busca cotações novas a cada minuto e também quando você toca em “Atualizar agora”. O horário da última cotação recebida fica no topo. Fora do horário comercial, moedas como dólar e euro param no último fechamento; cripto continua 24 horas."],
+ ["Por que o bitcoin em reais muda mesmo com o dólar parado?","Porque ele é negociado no mundo todo, 24 horas, principalmente em dólar. O preço em reais combina o preço global do bitcoin com a cotação do dólar, então os dois mexem no resultado."],
+ ["O IOF de 3,5% vale para tudo?","É o valor mais comum hoje para cartão internacional, mas a regra já mudou várias vezes e pode mudar de novo, e dinheiro em espécie tem tratamento diferente. Por isso o campo é editável: ajuste para a taxa do seu banco."],
+ ["Isso é recomendação de investimento?","Não. O BambuMoeda só mostra cotações e faz contas de conversão e meta. Decidir comprar, vender ou guardar moeda e cripto é uma escolha sua, com riscos próprios, principalmente em cripto, que oscila muito."]]},
+en:{tagline:"live currencies & crypto",famSeal:"🌿 Bambu Family",
+ heroTitle:"Dollar, euro, bitcoin and solana <em>live</em>, no fuss",
+ heroLead:"Commercial exchange rates refreshed every minute, a two-way converter, price history chart, the real cost of an international card purchase with Brazil's IOF tax, and a price-target calculator. Free, no sign-up.",
+ loading:"Fetching rates…",refresh:"↻ Refresh now",updated:"Updated at {t} · refreshes automatically every minute",
+ stale:"Showing the last saved rates, from {t}. The source did not respond just now.",
+ errFetch:"Could not fetch rates right now. Check your connection and tap “Refresh now”. No value is ever made up: no source, no number.",
+ today:"today",convTitle:"Currency and crypto converter",
+ convSub:"Pick an amount and the currencies. The result uses the latest commercial rate.",
+ amount:"Amount",from:"From",to:"To",quickTable:"Quick conversion table",
+ rateLine:"1 {a} = {b}",dayVar:"{c} change today: {p}",
+ cryptoTitle:"Live cryptocurrencies",cryptoSub:"Price in Brazilian reais and US dollars, with 24-hour change.",
+ colCoin:"Coin",colBrl:"In reais",colUsd:"In dollars",col24h:"24h",
+ chartTitle:"Price history chart",chartSub:"Daily close in reais over the last 7, 30 or 90 days.",
+ chartAsset:"Currency",chartPeriod:"Period",closesTable:"See the table of daily closes",
+ colDate:"Date",colClose:"Close (R$)",chartErr:"Could not load this currency's history right now. Try again in a moment.",
+ stFirst:"Start of period",stLast:"Most recent",stMin:"Low",stMax:"High",stVar:"Change in period",
+ cardTitle:"What does it cost on the card?",cardSub:"International purchase or travel: commercial rate + bank spread + IOF tax.",
+ cardAmt:"Purchase amount",cardCur:"Purchase currency",spread:"Bank spread (%)",iof:"IOF tax (%)",
+ cardBase:"At the commercial rate",cardSpread:"With the bank spread",cardIof:"IOF tax",cardTotal:"Estimated total on the bill",
+ cardEff:"Effective rate (all-in)",cardNote:"IOF on international cards is pre-filled at 3.5%, but banks and rules change: adjust both fields to your case and confirm on your statement. Cash usually has a wider spread and a different IOF.",
+ targetTitle:"Price target",targetSub:"How much does it need to rise or fall to hit your target price?",
+ targetPrice:"Target price (R$)",held:"How much you hold",optional:"(optional)",
+ tNow:"Current price",tTarget:"Target price",tNeed:"Distance to target",
+ tUp:"needs to rise {p}",tDown:"needs to fall {p}",tHit:"already at the target",
+ tHeldNow:"Your value today",tHeldTarget:"Your value at the target",tType:"Enter a target price to see the math.",
+ targetNote:"This is just math on the current rate: not a forecast and not a buy or sell recommendation.",
+ faqTitle:"Frequently asked questions",adLabel:"Advertisement",
+ famTitle:"🌿 Bambu Family — free tools",
+ copy:"© 2026 BambuMoeda, part of the Bambu family. Rates are a reference, not investment advice.",
+ source:"Rate source: AwesomeAPI (economia.awesomeapi.com.br), commercial rates. The time shown is when the last quote was received. Values are a conversion reference: banks, exchange houses and brokers set their own prices, with spreads and fees.",
+ faq:[["Is this the same rate as my bank or exchange house?","No. This is the commercial rate, the market reference between banks. Cards, cash exchange and brokers add spread and fees on top, which is why the card calculator adds spread and IOF to the commercial rate."],
+ ["How often does it refresh?","The page fetches new rates every minute and whenever you tap “Refresh now”. The time of the last quote received is shown at the top. Outside market hours, currencies like the dollar and euro sit at the last close; crypto trades 24 hours."],
+ ["Why does bitcoin in reais move when the dollar is flat?","Because it trades worldwide, 24 hours a day, mostly in dollars. The price in reais combines bitcoin's global price with the dollar rate, so both move the result."],
+ ["Does the 3.5% IOF apply to everything?","It is the most common rate today for international cards, but the rule has changed several times and may change again, and cash is treated differently. That is why the field is editable: set it to your bank's rate."],
+ ["Is this investment advice?","No. BambuMoeda only shows rates and does conversion and target math. Deciding to buy, sell or hold currency and crypto is your choice, with its own risks, especially in crypto, which swings a lot."]]},
+es:{tagline:"monedas y cripto en vivo",famSeal:"🌿 Familia Bambu",
+ heroTitle:"Dólar, euro, bitcoin y solana <em>en vivo</em>, sin vueltas",
+ heroLead:"Cotización comercial actualizada cada minuto, conversor en ambos sentidos, gráfico de historial, el costo real de la tarjeta internacional con el IOF de Brasil y calculadora de precio objetivo. Gratis y sin registro.",
+ loading:"Buscando cotizaciones…",refresh:"↻ Actualizar ahora",updated:"Actualizado a las {t} · se actualiza solo cada minuto",
+ stale:"Mostrando la última cotización guardada, de las {t}. La fuente no respondió ahora.",
+ errFetch:"No pude buscar las cotizaciones ahora. Revisa tu conexión y toca “Actualizar ahora”. Ningún valor se inventa: sin fuente, no hay número.",
+ today:"hoy",convTitle:"Conversor de monedas y cripto",
+ convSub:"Elige el monto y las monedas. El resultado usa la cotización comercial más reciente.",
+ amount:"Monto",from:"De",to:"A",quickTable:"Tabla rápida de conversión",
+ rateLine:"1 {a} = {b}",dayVar:"Variación de hoy de {c}: {p}",
+ cryptoTitle:"Criptomonedas en vivo",cryptoSub:"Precio en reales y en dólares, con variación de las últimas 24 horas.",
+ colCoin:"Moneda",colBrl:"En reales",colUsd:"En dólares",col24h:"24h",
+ chartTitle:"Gráfico de historial",chartSub:"Cierre diario en reales en los últimos 7, 30 o 90 días.",
+ chartAsset:"Moneda",chartPeriod:"Período",closesTable:"Ver la tabla de cierres diarios",
+ colDate:"Fecha",colClose:"Cierre (R$)",chartErr:"No pude cargar el historial de esta moneda ahora. Inténtalo de nuevo en unos instantes.",
+ stFirst:"Inicio del período",stLast:"Más reciente",stMin:"Mínimo",stMax:"Máximo",stVar:"Variación en el período",
+ cardTitle:"¿Cuánto cuesta con la tarjeta?",cardSub:"Compra internacional o viaje: cotización comercial + spread del banco + IOF.",
+ cardAmt:"Monto de la compra",cardCur:"Moneda de la compra",spread:"Spread del banco (%)",iof:"IOF (%)",
+ cardBase:"A la cotización comercial",cardSpread:"Con el spread del banco",cardIof:"IOF",cardTotal:"Total estimado en el resumen",
+ cardEff:"Cotización efectiva (con todo)",cardNote:"El IOF de la tarjeta internacional viene precargado en 3,5%, pero los bancos y las reglas cambian: ajusta ambos campos a tu caso y confírmalo en el resumen. El efectivo suele tener un spread mayor y un IOF distinto.",
+ targetTitle:"Precio objetivo",targetSub:"¿Cuánto falta subir o bajar para llegar a tu precio objetivo?",
+ targetPrice:"Precio objetivo (R$)",held:"Cuánto tienes",optional:"(opcional)",
+ tNow:"Precio actual",tTarget:"Precio objetivo",tNeed:"Distancia al objetivo",
+ tUp:"debe subir {p}",tDown:"debe bajar {p}",tHit:"ya está en el objetivo",
+ tHeldNow:"Tu valor hoy",tHeldTarget:"Tu valor en el objetivo",tType:"Escribe un precio objetivo para ver la cuenta.",
+ targetNote:"Es solo matemática sobre la cotización actual: no es una previsión ni una recomendación de compra o venta.",
+ faqTitle:"Preguntas frecuentes",adLabel:"Publicidad",
+ famTitle:"🌿 Familia Bambu — herramientas gratuitas",
+ copy:"© 2026 BambuMoeda, parte de la familia Bambu. Cotizaciones de referencia, no recomendación de inversión.",
+ source:"Fuente de las cotizaciones: AwesomeAPI (economia.awesomeapi.com.br), cotización comercial. La hora mostrada es la de la última cotización recibida. Los valores son referencia de conversión: bancos, casas de cambio y brókers aplican precios propios, con spread y comisiones.",
+ faq:[["¿La cotización es la misma que la del banco o la casa de cambio?","No. Aquí es la cotización comercial, la referencia del mercado entre bancos. En la tarjeta, el efectivo y los brókers pagas spread y comisiones encima, por eso la calculadora de tarjeta suma spread e IOF a la comercial."],
+ ["¿Cada cuánto se actualiza?","La página busca cotizaciones nuevas cada minuto y también cuando tocas “Actualizar ahora”. La hora de la última cotización recibida está arriba. Fuera del horario de mercado, monedas como el dólar y el euro quedan en el último cierre; las cripto siguen 24 horas."],
+ ["¿Por qué el bitcoin en reales se mueve si el dólar está quieto?","Porque se negocia en todo el mundo, las 24 horas, sobre todo en dólares. El precio en reales combina el precio global del bitcoin con la cotización del dólar, así que ambos mueven el resultado."],
+ ["¿El IOF del 3,5% vale para todo?","Es el valor más común hoy para la tarjeta internacional, pero la regla ya cambió varias veces y puede cambiar de nuevo, y el efectivo tiene otro tratamiento. Por eso el campo es editable: ajústalo a la tasa de tu banco."],
+ ["¿Esto es una recomendación de inversión?","No. BambuMoeda solo muestra cotizaciones y hace cuentas de conversión y objetivo. Decidir comprar, vender o guardar moneda y cripto es tu elección, con sus riesgos, sobre todo en cripto, que oscila mucho."]]}
+};
+var FAMILY = [
+ ["Portal Bambu","https://mariobignami.github.io/"],["BambuPDF","https://mariobignami.github.io/bambupdf/"],
+ ["BambuVídeo","https://mariobignami.github.io/bambu-video/"],["BambuÁudio","https://mariobignami.github.io/bambu-audio/"],
+ ["BambuFoto","https://mariobignami.github.io/bambu-foto/"],["BambuQR","https://mariobignami.github.io/bambu-qr/"],
+ ["BambuCurrículo","https://mariobignami.github.io/bambu-curriculo/"],["BambuCalc","https://mariobignami.github.io/bambu-calc/"],
+ ["BambuDev","https://mariobignami.github.io/bambu-dev/"],["BambuNegócio","https://mariobignami.github.io/bambu-negocio/"],
+ ["BambuTexto","https://mariobignami.github.io/bambu-texto/"],["BambuMoeda","https://mariobignami.github.io/bambu-moeda/"],
+ ["FipeFácil","https://mariobignami.github.io/fipefacil/"]];
+var $ = function(id){ return document.getElementById(id); };
+var lang = "pt", rates = null, ratesAt = 0, chartDays = 30, chartCache = {}, fetchFailed = false;
+function detectLang(){
+  var q = new URLSearchParams(location.search).get("lang");
+  if(q && T[q]) return q;
+  try{ var s = localStorage.getItem("bambumoeda-lang"); if(s && T[s]) return s; }catch(e){}
+  var n = (navigator.language||"en").toLowerCase();
+  if(n.indexOf("pt")===0) return "pt";
+  if(n.indexOf("es")===0) return "es";
+  return "en";
+}
+function t(k){ return T[lang][k] || k; }
+function locale(){ return lang==="pt"?"pt-BR":lang==="es"?"es-ES":"en-US"; }
+function fmt(n, dec){
+  if(!isFinite(n)) return "—";
+  return n.toLocaleString(locale(), {minimumFractionDigits:dec, maximumFractionDigits:dec});
+}
+function money(code, n){
+  var dec = 2;
+  if(code==="JPY"||code==="ARS") dec = n>=100?0:4;
+  if(CRYPTO.indexOf(code)>=0) dec = n>=100?2:(n>=1?4:6);
+  if(code==="BRL"||code==="USD"||code==="EUR"||code==="GBP") dec = 2;
+  return SYM[code]+" "+fmt(n, dec);
+}
+function pctFmt(p){ return (p>0?"+":"")+fmt(p,2)+"%"; }
+function parseNum(s){
+  if(typeof s!=="string") return NaN;
+  s = s.trim().replace(/\s/g,"");
+  if(!s) return NaN;
+  if(s.indexOf(",")>=0) s = s.replace(/\./g,"").replace(",",".");
+  var n = parseFloat(s);
+  return isFinite(n)?n:NaN;
+}
+function brlPer(code){ return code==="BRL"?1:(rates&&rates[code]?rates[code].bid:NaN); }
+function convert(amount, from, to){ return amount*brlPer(from)/brlPer(to); }
+
+function fillSelect(sel, codes, value){
+  sel.innerHTML = codes.map(function(c){
+    return '<option value="'+c+'">'+c+" — "+NAMES[lang][c]+"</option>";
+  }).join("");
+  if(value) sel.value = value;
+}
+function applyLang(){
+  document.documentElement.lang = lang==="pt"?"pt-BR":lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang?"true":"false");
+  });
+  var keep = {from:$("fromSel").value||"USD", to:$("toSel").value||"BRL",
+    chart:$("chartSel").value||"USD", card:$("cardSel").value||"USD", target:$("targetSel").value||"BTC"};
+  fillSelect($("fromSel"), FIAT.concat(CRYPTO), keep.from);
+  fillSelect($("toSel"), FIAT.concat(CRYPTO), keep.to);
+  fillSelect($("chartSel"), FIAT.slice(1).concat(CRYPTO), keep.chart);
+  fillSelect($("cardSel"), FIAT.slice(1), keep.card);
+  fillSelect($("targetSel"), FIAT.slice(1).concat(CRYPTO), keep.target);
+  $("faqList").innerHTML = t("faq").map(function(f){
+    return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>";
+  }).join("");
+  $("sourceNote").textContent = t("source");
+  $("swapBtn").setAttribute("aria-label", lang==="pt"?"Inverter moedas":lang==="es"?"Invertir monedas":"Swap currencies");
+  if(Math.abs(parseNum($("iof").value)-3.5)<1e-9) $("iof").value = lang==="en"?"3.5":"3,5";
+  $("targetPrice").placeholder = lang==="en"?"E.g. 6.00":lang==="es"?"Ej.: 6,00":"Ex.: 6,00";
+  $("famGrid").innerHTML = FAMILY.map(function(f){
+    var cur = f[0]==="BambuMoeda"?' aria-current="page"':"";
+    return '<a href="'+f[1]+'"'+cur+">"+f[0]+"</a>";
+  }).join("");
+  renderAll();
+  drawChart();
+}
+function renderStatus(stale){
+  if($("errBox").className.indexOf("show")>=0) $("errBox").textContent = t("errFetch");
+  if(!ratesAt){
+    $("statusTxt").textContent = fetchFailed ? t("errFetch").split(".")[0]+"." : t("loading");
+    return;
+  }
+  var time = new Date(ratesAt).toLocaleTimeString(locale(),{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  $("statusTxt").textContent = (stale?t("stale"):t("updated")).replace("{t}", time);
+  $("dot").className = "dot"+(stale?" off":"");
+}
+function pctSpan(p){
+  if(!isFinite(p)) return "";
+  return '<span class="pct '+(p>=0?"up":"down")+'">'+(p>=0?"▲ ":"▼ ")+pctFmt(p)+"</span>";
+}
+function renderTicker(){
+  var codes = ["USD","EUR","BTC","SOL"];
+  $("ticker").innerHTML = codes.map(function(c){
+    var r = rates&&rates[c];
+    return '<button type="button" class="tick" data-code="'+c+'"><span class="nm"><span>'+NAMES[lang][c]+" ("+c+")</span>"+
+      (r?pctSpan(r.pct):"")+'</span><span class="pr">'+(r?money("BRL",r.bid):"—")+
+      '</span><span class="sub">'+(r?t("today")+" · "+money("BRL",r.low)+" – "+money("BRL",r.high):(fetchFailed?"—":t("loading")))+"</span></button>";
+  }).join("");
+  document.querySelectorAll(".tick").forEach(function(b){
+    b.addEventListener("click", function(){
+      $("fromSel").value = b.getAttribute("data-code"); $("toSel").value = "BRL";
+      $("chartSel").value = b.getAttribute("data-code");
+      renderAll(); drawChart();
+      $("conversor").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+}
+function renderConverter(){
+  var from = $("fromSel").value, to = $("toSel").value;
+  var amt = parseNum($("amount").value);
+  $("qtFrom").textContent = from; $("qtTo").textContent = to;
+  var vals = [1,5,10,50,100,500,1000];
+  $("quickBody").innerHTML = vals.map(function(v){
+    var hl = isFinite(amt)&&Math.abs(amt-v)<1e-9?' class="hl"':"";
+    return "<tr"+hl+'><td class="v" style="text-align:left">'+money(from,v)+'</td><td class="v">'+
+      (rates?money(to,convert(v,from,to)):"—")+"</td></tr>";
+  }).join("");
+  if(!rates||!isFinite(amt)){ $("resLbl").textContent="—"; $("resVal").textContent="—"; $("resSub").textContent=fetchFailed?"—":t("loading"); return; }
+  $("resLbl").textContent = money(from,amt)+" =";
+  $("resVal").textContent = money(to,convert(amt,from,to));
+  var sub = t("rateLine").replace("{a}",from).replace("{b}",money(to,convert(1,from,to)));
+  if(from!=="BRL"&&rates[from]) sub += " · "+t("dayVar").replace("{c}",from).replace("{p}",pctFmt(rates[from].pct));
+  $("resSub").textContent = sub;
+}
+function renderCrypto(){
+  $("cryptoBody").innerHTML = CRYPTO.map(function(c){
+    var r = rates&&rates[c];
+    var usd = r?(r.usd||(rates.USD?r.bid/rates.USD.bid:NaN)):NaN;
+    return '<tr><td><span class="coin"><span class="sym" style="background:'+COIN_COLOR[c]+'">'+SYM[c]+
+      "</span><span>"+NAMES[lang][c]+"<small>"+c+"</small></span></span></td>"+
+      '<td class="v">'+(r?money("BRL",r.bid):"—")+'</td><td class="v">'+(r?money("USD",usd):"—")+
+      '</td><td class="v">'+(r?pctSpan(r.pct):"—")+"</td></tr>";
+  }).join("");
+}
+function row(label, value, strong){
+  return "<tr"+(strong?' class="hl"':"")+"><td>"+label+'</td><td class="v">'+value+"</td></tr>";
+}
+function renderCard(){
+  var code = $("cardSel").value, amt = parseNum($("cardAmt").value);
+  var spread = parseNum($("spread").value), iof = parseNum($("iof").value);
+  if(!rates||!isFinite(amt)||!rates[code]){ $("cardBody").innerHTML = row(t("cardTotal"),"—",true); return; }
+  var base = amt*rates[code].bid;
+  var withSpread = base*(1+(isFinite(spread)?spread:0)/100);
+  var iofVal = withSpread*(isFinite(iof)?iof:0)/100;
+  var total = withSpread+iofVal;
+  $("cardBody").innerHTML =
+    row(t("cardBase")+" ("+money(code,amt)+" × "+money("BRL",rates[code].bid)+")", money("BRL",base))+
+    row(t("cardSpread")+" ("+fmt(isFinite(spread)?spread:0,2)+"%)", money("BRL",withSpread))+
+    row(t("cardIof")+" ("+fmt(isFinite(iof)?iof:0,2)+"%)", money("BRL",iofVal))+
+    row(t("cardTotal"), money("BRL",total), true)+
+    row(t("cardEff"), amt>0?money("BRL",total/amt)+" / "+code:"—");
+}
+function renderTarget(){
+  var code = $("targetSel").value, target = parseNum($("targetPrice").value), held = parseNum($("heldAmt").value);
+  if(!rates||!rates[code]){ $("targetBody").innerHTML = row(t("tNow"),"—"); return; }
+  var now = rates[code].bid;
+  var html = row(t("tNow")+" ("+code+")", money("BRL",now));
+  if(!isFinite(target)||target<=0){ html += row(t("tNeed"), t("tType")); $("targetBody").innerHTML = html; return; }
+  var diff = (target-now)/now*100;
+  var need = Math.abs(diff)<0.005 ? t("tHit") :
+    (diff>0?t("tUp"):t("tDown")).replace("{p}", fmt(Math.abs(diff),2)+"%");
+  html += row(t("tTarget"), money("BRL",target)) + row(t("tNeed"), need, true);
+  if(isFinite(held)&&held>0){
+    html += row(t("tHeldNow")+" ("+fmt(held, held<1?6:2)+" "+code+")", money("BRL",held*now));
+    html += row(t("tHeldTarget"), money("BRL",held*target));
+  }
+  $("targetBody").innerHTML = html;
+}
+function renderAll(){ renderTicker(); renderConverter(); renderCrypto(); renderCard(); renderTarget(); }
+
+function fetchRates(){
+  var pairs = FIAT.slice(1).concat(CRYPTO).map(function(c){return c+"-BRL";})
+    .concat(CRYPTO.map(function(c){return c+"-USD";})).join(",");
+  return fetch(API+"/last/"+pairs).then(function(r){
+    if(!r.ok) throw new Error("http "+r.status);
+    return r.json();
+  }).then(function(data){
+    var out = {};
+    FIAT.slice(1).concat(CRYPTO).forEach(function(c){
+      var d = data[c+"BRL"];
+      if(d) out[c] = {bid:parseFloat(d.bid), high:parseFloat(d.high), low:parseFloat(d.low),
+        pct:parseFloat(d.pctChange), ts:parseInt(d.timestamp,10)*1000};
+    });
+    CRYPTO.forEach(function(c){
+      var d = data[c+"USD"];
+      if(d&&out[c]) out[c].usd = parseFloat(d.bid);
+    });
+    if(!out.USD) throw new Error("empty");
+    rates = out; ratesAt = Date.now(); fetchFailed = false;
+    try{ localStorage.setItem("bambumoeda-rates", JSON.stringify({at:ratesAt, rates:rates})); }catch(e){}
+    $("errBox").className = "err";
+    renderStatus(false); renderAll();
+  }).catch(function(){
+    fetchFailed = true;
+    if(rates){ renderStatus(true); renderAll(); }
+    else{
+      $("errBox").textContent = t("errFetch");
+      $("errBox").className = "err show";
+      $("dot").className = "dot off";
+      $("statusTxt").textContent = t("errFetch").split(".")[0]+".";
+      renderAll();
+    }
+  });
+}
+function drawChart(){
+  var code = $("chartSel").value||"USD";
+  var key = code+"-"+chartDays;
+  var box = $("chartBox");
+  function render(points){
+    if(!points||points.length<2){ box.innerHTML = '<p class="note">'+t("chartErr")+"</p>"; $("chartStats").innerHTML=""; $("closesBody").innerHTML=""; return; }
+    var w=860,h=280,padL=8,padR=8,padT=16,padB=30;
+    var vals = points.map(function(p){return p.v;});
+    var min = Math.min.apply(null,vals), max = Math.max.apply(null,vals);
+    var span = (max-min)||max*0.01||1;
+    min -= span*0.08; max += span*0.08;
+    var x = function(i){ return padL+(w-padL-padR)*i/(points.length-1); };
+    var y = function(v){ return padT+(h-padT-padB)*(1-(v-min)/(max-min)); };
+    var line = points.map(function(p,i){ return (i?"L":"M")+x(i).toFixed(1)+" "+y(p.v).toFixed(1); }).join(" ");
+    var up = vals[vals.length-1]>=vals[0];
+    var color = up?"var(--good)":"var(--bad)";
+    var d0 = new Date(points[0].ts).toLocaleDateString(locale());
+    var d1 = new Date(points[points.length-1].ts).toLocaleDateString(locale());
+    box.innerHTML = '<svg viewBox="0 0 '+w+" "+h+'" role="img" aria-label="'+NAMES[lang][code]+'">'+
+      '<path d="'+line+" L"+x(points.length-1).toFixed(1)+" "+(h-padB)+" L"+x(0).toFixed(1)+" "+(h-padB)+
+      ' Z" fill="'+color+'" opacity="0.12"/>'+
+      '<path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+      '<circle cx="'+x(points.length-1)+'" cy="'+y(vals[vals.length-1])+'" r="4.5" fill="'+color+'"/>'+
+      '<text x="'+padL+'" y="'+(h-8)+'" font-size="13" fill="var(--muted)">'+d0+"</text>"+
+      '<text x="'+(w-padR)+'" y="'+(h-8)+'" font-size="13" fill="var(--muted)" text-anchor="end">'+d1+"</text>"+
+      '<text x="'+padL+'" y="13" font-size="13" fill="var(--muted)">'+money("BRL",Math.max.apply(null,vals))+"</text></svg>";
+    var varPct = (vals[vals.length-1]/vals[0]-1)*100;
+    $("chartStats").innerHTML =
+      [[t("stFirst"),money("BRL",vals[0])],[t("stLast"),money("BRL",vals[vals.length-1])],
+       [t("stMin"),money("BRL",Math.min.apply(null,vals))],[t("stMax"),money("BRL",Math.max.apply(null,vals))],
+       [t("stVar"),pctFmt(varPct)]].map(function(s){
+        return '<div class="stat"><div class="k">'+s[0]+'</div><div class="n">'+s[1]+"</div></div>";
+      }).join("");
+    $("closesBody").innerHTML = points.slice().reverse().map(function(p){
+      return "<tr><td>"+new Date(p.ts).toLocaleDateString(locale())+'</td><td class="v">'+money("BRL",p.v)+"</td></tr>";
+    }).join("");
+  }
+  if(chartCache[key]){ render(chartCache[key]); return; }
+  box.innerHTML = '<p class="note">'+t("loading")+"</p>";
+  fetch(API+"/daily/"+code+"-BRL/"+chartDays).then(function(r){
+    if(!r.ok) throw new Error("http");
+    return r.json();
+  }).then(function(data){
+    var pts = data.map(function(d){ return {v:parseFloat(d.bid), ts:parseInt(d.timestamp,10)*1000}; })
+      .filter(function(p){ return isFinite(p.v)&&isFinite(p.ts); }).reverse();
+    chartCache[key] = pts;
+    render(pts);
+  }).catch(function(){ render(null); });
+}
+
+/* init */
+lang = detectLang();
+try{
+  var cached = JSON.parse(localStorage.getItem("bambumoeda-rates")||"null");
+  if(cached&&cached.rates&&Date.now()-cached.at<6*3600*1000){ rates = cached.rates; ratesAt = cached.at; }
+}catch(e){}
+$("quickAmts").innerHTML = [1,10,50,100,500,1000].map(function(v){
+  return '<button type="button" data-amt="'+v+'">'+v+"</button>";
+}).join("");
+document.querySelectorAll("#quickAmts button").forEach(function(b){
+  b.addEventListener("click", function(){ $("amount").value = b.getAttribute("data-amt"); renderConverter(); });
+});
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click", function(){
+    lang = b.getAttribute("data-lang");
+    try{ localStorage.setItem("bambumoeda-lang", lang); }catch(e){}
+    applyLang(); renderStatus(false);
+  });
+});
+["amount"].forEach(function(id){ $(id).addEventListener("input", renderConverter); });
+["fromSel","toSel"].forEach(function(id){ $(id).addEventListener("change", renderConverter); });
+$("swapBtn").addEventListener("click", function(){
+  var a = $("fromSel").value; $("fromSel").value = $("toSel").value; $("toSel").value = a; renderConverter();
+});
+["cardAmt","spread","iof"].forEach(function(id){ $(id).addEventListener("input", renderCard); });
+$("cardSel").addEventListener("change", renderCard);
+["targetPrice","heldAmt"].forEach(function(id){ $(id).addEventListener("input", renderTarget); });
+$("targetSel").addEventListener("change", renderTarget);
+$("chartSel").addEventListener("change", drawChart);
+document.querySelectorAll("#periodChips button").forEach(function(b){
+  b.addEventListener("click", function(){
+    chartDays = parseInt(b.getAttribute("data-days"),10);
+    document.querySelectorAll("#periodChips button").forEach(function(x){
+      x.setAttribute("aria-pressed", x===b?"true":"false");
+    });
+    drawChart();
+  });
+});
+$("refreshBtn").addEventListener("click", function(){ chartCache = {}; fetchRates(); drawChart(); });
+applyLang();
+if(rates) renderStatus(true);
+fetchRates();
+setInterval(fetchRates, 60000);
+try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+var adCheck = setInterval(function(){
+  var ins = document.querySelector("#adSlot ins");
+  if(ins && ins.offsetHeight>0){ $("adSlot").style.cssText = ""; clearInterval(adCheck); }
+}, 1500);
+setTimeout(function(){ clearInterval(adCheck); }, 30000);
+</script>
+</body>
+</html>
